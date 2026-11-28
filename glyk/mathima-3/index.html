@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Μάθημα 3 – Είσοδος, Επεξεργασία, Έξοδος</title>
+<style>
+:root{--blue:#174a7e;--ink:#243247;--green:#176b3a;--red:#a52a2a}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:var(--ink);font:18px/1.65 Arial,sans-serif}
+header{background:var(--blue);color:white;padding:28px 16px;text-align:center}
+header h1{font-size:clamp(25px,4vw,36px);margin:0 0 8px}
+main{max-width:900px;margin:22px auto;padding:0 14px 40px}
+section{background:white;border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 2px 10px #172b4d12}
+h2{color:var(--blue);font-size:24px;margin:0 0 12px}
+h3{color:var(--blue)}
+.flow{display:grid;gap:10px;margin:18px 0}
+.stage{padding:18px;border-radius:12px;text-align:center}
+.stage b{display:block;font-size:23px}
+.input{background:#e5f0ff;color:#174a7e}.process{background:#fff0d5;color:#795000}.output{background:#e2f4e8;color:#176338}
+.arrow{text-align:center;font-size:26px}
+.example{background:#f4f7fb;padding:14px;border-radius:10px}
+.note{border-left:5px solid #dfa12b;padding:12px;background:#fff8e9;border-radius:7px}
+pre{background:#172536;color:white;padding:16px;border-radius:10px;overflow:auto}
+.question{border:1px solid #dce5ef;border-radius:12px;padding:15px;margin:13px 0}
+.question p{font-weight:bold;margin:0 0 10px}
+label{display:block;margin:8px 0;cursor:pointer}
+input[type=radio]{transform:scale(1.2);margin-right:8px}
+.feedback{font-weight:bold;margin-top:8px;min-height:24px}
+.good{color:var(--green)}.bad{color:var(--red)}
+button{border:0;border-radius:9px;padding:12px 18px;font-size:17px;font-weight:bold;cursor:pointer;margin:8px 6px 4px 0;background:var(--blue);color:white}
+button.secondary{background:#e6edf5;color:#23364d}
+.result{display:none;background:#e8f5ec;border:1px solid #a9d8b7;border-radius:12px;padding:17px;margin-top:15px}
+.score{font-size:27px;font-weight:bold;color:var(--green)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:650px){.flow{grid-template-columns:1fr auto 1fr auto 1fr;align-items:center}.stage{min-height:145px;display:flex;flex-direction:column;justify-content:center}}
+@media(max-width:600px){body{font-size:17px}section{padding:16px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Μάθημα 3 – Λύνω ένα πρόβλημα με αλγόριθμο</h1><p>Είσοδος • Επεξεργασία • Έξοδος</p></header>
+<main>
+<section>
+<h2>1. Τι θα μάθουμε σήμερα;</h2>
+<ul><li>Ποια δεδομένα δίνουμε στον υπολογιστή.</li><li>Τι κάνει ο υπολογιστής με αυτά τα δεδομένα.</li><li>Ποιο αποτέλεσμα παίρνουμε.</li></ul>
+<p class="note"><b>Θυμάμαι:</b> Αλγόριθμος είναι μια σειρά συγκεκριμένων βημάτων που ακολουθούμε για να λύσουμε ένα πρόβλημα.</p>
+</section>
+<section>
+<h2>2. Παράδειγμα: Προσθέτω δύο αριθμούς</h2>
+<p>Θέλουμε να προσθέσουμε τους αριθμούς <b>5</b> και <b>3</b>.</p>
+<div class="example"><p>1. Δίνω στον υπολογιστή τον πρώτο αριθμό: 5.</p><p>2. Δίνω τον δεύτερο αριθμό: 3.</p><p>3. Ο υπολογιστής προσθέτει: 5 + 3.</p><p>4. Εμφανίζει το αποτέλεσμα: <b>8</b>.</p></div>
+</section>
+<section>
+<h2>3. Τα τρία βασικά στάδια</h2>
+<div class="flow">
+<div class="stage input"><b>1. ΕΙΣΟΔΟΣ</b>Δίνω δεδομένα στον υπολογιστή.<br><b>5 και 3</b></div><div class="arrow">➜</div>
+<div class="stage process"><b>2. ΕΠΕΞΕΡΓΑΣΙΑ</b>Ο υπολογιστής κάνει μια εργασία.<br><b>5 + 3 = 8</b></div><div class="arrow">➜</div>
+<div class="stage output"><b>3. ΕΞΟΔΟΣ</b>Παίρνω το αποτέλεσμα.<br><b>8</b></div>
+</div>
+<div class="two"><div class="example"><h3>Είσοδος</h3>Τα δεδομένα που δίνουμε. Για παράδειγμα, αριθμούς, όνομα ή τιμή προϊόντος.</div><div class="example"><h3>Επεξεργασία</h3>Η εργασία που κάνει ο υπολογιστής. Για παράδειγμα, πρόσθεση ή σύγκριση.</div></div>
+<div class="example"><h3>Έξοδος</h3>Το αποτέλεσμα που μας δίνει ο υπολογιστής, όπως ένας αριθμός ή ένα μήνυμα στην οθόνη.</div>
+</section>
+<section>
+<h2>4. Παράδειγμα από την καθημερινή ζωή</h2>
+<p>Αγοράζουμε δύο προϊόντα. Το πρώτο κοστίζει 4 ευρώ και το δεύτερο 6 ευρώ.</p>
+<div class="two"><div class="example"><b>Είσοδος</b><br>4 ευρώ και 6 ευρώ</div><div class="example"><b>Επεξεργασία</b><br>4 + 6 = 10</div></div>
+<div class="example" style="margin-top:12px"><b>Έξοδος</b><br><span style="font-size:27px;color:#176338;font-weight:bold">10 ευρώ</span></div>
+</section>
+<section>
+<h2>5. Γράφω τα βήματα ενός αλγορίθμου</h2>
+<p><b>Πρόβλημα:</b> Να υπολογίσουμε το άθροισμα δύο αριθμών.</p>
+<ol><li>Διάβασε τον πρώτο αριθμό.</li><li>Διάβασε τον δεύτερο αριθμό.</li><li>Υπολόγισε το άθροισμά τους.</li><li>Εμφάνισε το αποτέλεσμα.</li></ol>
+<p><b>Παράδειγμα:</b> 7 και 2 → 7 + 2 → 9.</p>
+<h3>Μια πρώτη γνωριμία με την Python</h3>
+<pre>a = 7
+b = 2
+athroisma = a + b
+print(athroisma)</pre>
+<p>Το πρόγραμμα εμφανίζει τον αριθμό <b>9</b>. Δεν χρειάζεται ακόμη να απομνημονεύσουμε τον κώδικα. Μας ενδιαφέρει να καταλάβουμε τι κάνει κάθε βήμα.</p>
+</section>
+<section id="quiz">
+<h2>6. Διαδραστικές ασκήσεις</h2>
+<p>Απάντησε στις ερωτήσεις και πάτησε «Έλεγχος απαντήσεων». Κάθε σωστή απάντηση δίνει έναν βαθμό. Σύνολο: <b>10 βαθμοί</b>.</p>
+<div class="question" data-answer="b" data-explain="Είσοδος είναι τα δεδομένα που δίνουμε στον υπολογιστή."><p>1. Δίνω στον υπολογιστή τους αριθμούς 5 και 3. Αυτό είναι:</p><label><input type="radio" name="q1" value="a"> Επεξεργασία</label><label><input type="radio" name="q1" value="b"> Είσοδος</label><label><input type="radio" name="q1" value="c"> Έξοδος</label><div class="feedback"></div></div>
+<div class="question" data-answer="c" data-explain="Η πρόσθεση είναι η επεξεργασία των δεδομένων."><p>2. Ο υπολογιστής υπολογίζει 5 + 3. Αυτό είναι:</p><label><input type="radio" name="q2" value="a"> Έξοδος</label><label><input type="radio" name="q2" value="b"> Είσοδος</label><label><input type="radio" name="q2" value="c"> Επεξεργασία</label><div class="feedback"></div></div>
+<div class="question" data-answer="a" data-explain="Το 8 είναι το αποτέλεσμα, δηλαδή η έξοδος."><p>3. Ο υπολογιστής εμφανίζει τον αριθμό 8. Αυτό είναι:</p><label><input type="radio" name="q3" value="a"> Έξοδος</label><label><input type="radio" name="q3" value="b"> Είσοδος</label><label><input type="radio" name="q3" value="c"> Επεξεργασία</label><div class="feedback"></div></div>
+<div class="question" data-answer="a" data-explain="Είσοδος είναι οι δύο τιμές: 2 και 3."><p>4. Δύο τετράδια κοστίζουν 2 και 3 ευρώ. Ποια είναι η είσοδος;</p><label><input type="radio" name="q4" value="a"> Οι αριθμοί 2 και 3</label><label><input type="radio" name="q4" value="b"> Το αποτέλεσμα 5 ευρώ</label><label><input type="radio" name="q4" value="c"> Η λέξη «σύνολο»</label><div class="feedback"></div></div>
+<div class="question" data-answer="b" data-explain="Η έξοδος είναι το αποτέλεσμα: 5 ευρώ."><p>5. Στο ίδιο πρόβλημα, ποια είναι η έξοδος;</p><label><input type="radio" name="q5" value="a"> Οι τιμές 2 και 3</label><label><input type="radio" name="q5" value="b"> Το αποτέλεσμα 5 ευρώ</label><label><input type="radio" name="q5" value="c"> Η πράξη της πρόσθεσης</label><div class="feedback"></div></div>
+<div class="question" data-answer="a" data-explain="Η είσοδος περιλαμβάνει τα δεδομένα που δίνουμε στον υπολογιστή."><p>6. Η είσοδος περιλαμβάνει τα δεδομένα που δίνουμε στον υπολογιστή.</p><label><input type="radio" name="q6" value="a"> Σωστό</label><label><input type="radio" name="q6" value="b"> Λάθος</label><div class="feedback"></div></div>
+<div class="question" data-answer="b" data-explain="Η επεξεργασία είναι η εργασία που κάνει ο υπολογιστής, όχι το τελικό αποτέλεσμα."><p>7. Η επεξεργασία είναι το αποτέλεσμα που εμφανίζεται στην οθόνη.</p><label><input type="radio" name="q7" value="a"> Σωστό</label><label><input type="radio" name="q7" value="b"> Λάθος</label><div class="feedback"></div></div>
+<div class="question" data-answer="a" data-explain="Η έξοδος είναι το αποτέλεσμα της επεξεργασίας."><p>8. Η έξοδος είναι το αποτέλεσμα της επεξεργασίας.</p><label><input type="radio" name="q8" value="a"> Σωστό</label><label><input type="radio" name="q8" value="b"> Λάθος</label><div class="feedback"></div></div>
+<div class="question" data-answer="a" data-explain="Για να προσθέσω δύο αριθμούς, χρειάζομαι και τους δύο ως δεδομένα εισόδου."><p>9. Για να προσθέσω δύο αριθμούς, χρειάζομαι δύο αριθμούς ως είσοδο.</p><label><input type="radio" name="q9" value="a"> Σωστό</label><label><input type="radio" name="q9" value="b"> Λάθος</label><div class="feedback"></div></div>
+<div class="question" data-answer="c" data-explain="Πρώτα δίνουμε τα δεδομένα, μετά γίνεται η επεξεργασία και στο τέλος παίρνουμε το αποτέλεσμα."><p>10. Ποια είναι η σωστή σειρά;</p><label><input type="radio" name="q10" value="a"> Έξοδος – Είσοδος – Επεξεργασία</label><label><input type="radio" name="q10" value="b"> Επεξεργασία – Έξοδος – Είσοδος</label><label><input type="radio" name="q10" value="c"> Είσοδος – Επεξεργασία – Έξοδος</label><div class="feedback"></div></div>
+<button onclick="checkQuiz()">Έλεγχος απαντήσεων</button><button class="secondary" onclick="resetQuiz()">Ξεκινώ ξανά</button>
+<div class="result" id="result" aria-live="polite"><div class="score" id="score"></div><p id="message"></p></div>
+</section>
+<section>
+<h2>7. Δραστηριότητα στην τάξη – Φτιάχνουμε έναν αλγόριθμο</h2>
+<p><b>Πρόβλημα:</b> Θέλουμε να υπολογίσουμε πόσο θα πληρώσουμε για 3 ίδια μολύβια, αν το καθένα κοστίζει 2 ευρώ.</p>
+<ul><li>Είσοδος: Ποια δεδομένα χρειαζόμαστε;</li><li>Επεξεργασία: Τι πράξη πρέπει να κάνουμε;</li><li>Έξοδος: Ποιο αποτέλεσμα θα εμφανιστεί;</li></ul>
+<details><summary><b>Λύση για έλεγχο</b></summary><p>Είσοδος: 3 μολύβια και 2 ευρώ το καθένα.</p><p>Επεξεργασία: 3 × 2 = 6.</p><p>Έξοδος: 6 ευρώ.</p></details>
+</section>
+<section>
+<h2>8. Τι γράφω στο τετράδιο</h2>
+<p>Για να λύσουμε ένα πρόβλημα με τη βοήθεια του υπολογιστή, έχουμε τρία βασικά στάδια:</p>
+<ol><li><b>Είσοδος:</b> Δίνουμε τα απαραίτητα δεδομένα στον υπολογιστή.</li><li><b>Επεξεργασία:</b> Ο υπολογιστής εκτελεί τις απαραίτητες πράξεις ή ενέργειες.</li><li><b>Έξοδος:</b> Ο υπολογιστής εμφανίζει το αποτέλεσμα.</li></ol>
+<p><b>Παράδειγμα:</b> Θέλουμε να προσθέσουμε τους αριθμούς 4 και 6.</p>
+<ul><li>Είσοδος: 4 και 6.</li><li>Επεξεργασία: 4 + 6.</li><li>Έξοδος: 10.</li></ul>
+<p style="text-align:center;font-size:22px;font-weight:bold;color:#176338">ΕΙΣΟΔΟΣ → ΕΠΕΞΕΡΓΑΣΙΑ → ΕΞΟΔΟΣ</p>
+</section>
+<footer style="text-align:center;color:#64748b;font-size:14px;padding:15px">Μάθημα Πληροφορικής – Γ΄ Λυκείου ΕΝ.Ε.Ε.ΓΥ.-Λ.</footer>
+</main>
+<script>
+function checkQuiz(){
+ const qs=[...document.querySelectorAll('.question[data-answer]')];let score=0,unanswered=0;
+ qs.forEach(q=>{const selected=q.querySelector('input:checked'),fb=q.querySelector('.feedback');const ok=selected&&selected.value===q.dataset.answer;if(!selected)unanswered++;if(ok)score++;fb.textContent=ok?'✓ Σωστά!':(selected?'✗ '+q.dataset.explain:'Δεν απάντησες. '+q.dataset.explain);fb.className='feedback '+(ok?'good':'bad');});
+ document.getElementById('score').textContent='Βαθμολογία: '+score+' / '+qs.length;
+ let msg=score===10?'Άριστα! Τα κατάφερες σε όλες τις ερωτήσεις!':score>=8?'Πολύ καλή προσπάθεια!':score>=5?'Καλή προσπάθεια! Διάβασε ξανά τη θεωρία και δοκίμασε πάλι.':'Μην απογοητεύεσαι. Ξαναδιάβασε τα παραδείγματα και προσπάθησε ξανά.';
+ if(unanswered)msg+=' Άφησες '+unanswered+' ερωτήσεις χωρίς απάντηση.';
+ document.getElementById('message').textContent=msg;const r=document.getElementById('result');r.style.display='block';r.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function resetQuiz(){document.querySelectorAll('.question input').forEach(x=>x.checked=false);document.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback';});document.getElementById('result').style.display='none';document.getElementById('quiz').scrollIntoView({behavior:'smooth'});}
+</script>
+</body></html>
