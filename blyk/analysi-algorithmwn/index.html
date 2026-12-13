@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ανάλυση Αλγορίθμων | Πληροφορική Β΄ Λυκείου</title>
+
+<style>
+:root {
+  --blue: #2457a7;
+  --light: #edf4ff;
+  --green: #23834b;
+  --red: #c33b3b;
+  --text: #263445;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fa;
+  color: var(--text);
+  line-height: 1.7;
+}
+header {
+  background: linear-gradient(135deg,#173b75,#3478c8);
+  color: white;
+  padding: 38px 20px;
+  text-align: center;
+}
+header h1 { margin: 0 0 10px; font-size: 30px; }
+header p { margin: 0; font-size: 17px; }
+.container {
+  max-width: 900px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+.card {
+  background: white;
+  padding: 24px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+h2 { color: var(--blue); margin-top: 0; }
+h3 { color: #315d91; }
+.example {
+  background: var(--light);
+  border-left: 5px solid var(--blue);
+  padding: 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+.remember {
+  background: #eaf7ee;
+  border-left: 5px solid var(--green);
+  padding: 17px;
+  border-radius: 8px;
+}
+.question {
+  border: 1px solid #dce3ed;
+  padding: 17px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+label { display: block; margin: 8px 0; cursor: pointer; }
+button, .link-button {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  margin: 5px 4px 5px 0;
+}
+button:hover, .link-button:hover { background: #173b75; }
+.feedback { font-weight: bold; margin-top: 10px; }
+.correct { color: var(--green); }
+.wrong { color: var(--red); }
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #65748a;
+}
+@media(max-width:600px) {
+  header h1 { font-size: 24px; }
+  .card { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Ανάλυση Αλγορίθμων</h1>
+  <p>Πόσο καλός είναι ένας αλγόριθμος;</p>
+  <p>Πληροφορική Β΄ Λυκείου – Ενότητα 2.2.3</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+<h2>Τι θα μάθουμε σήμερα;</h2>
+<p>Στο προηγούμενο μάθημα γνωρίσαμε τι είναι ένας αλγόριθμος.</p>
+<p>Σήμερα θα προσπαθήσουμε να απαντήσουμε σε τρία ερωτήματα:</p>
+<ul>
+<li>Δίνει ο αλγόριθμος το σωστό αποτέλεσμα;</li>
+<li>Πόσο χρόνο χρειάζεται;</li>
+<li>Πόση μνήμη χρειάζεται;</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>1. Γιατί αναλύουμε έναν αλγόριθμο;</h2>
+<p>Φαντάσου ότι θέλεις να βρεις το όνομα <strong>Τάσος</strong> σε έναν κατάλογο με 100 μαθητές.</p>
+
+<div class="example">
+<strong>Τρόπος Α:</strong> Ελέγχουμε τα ονόματα ένα προς ένα, ξεκινώντας από την αρχή.
+<br><br>
+<strong>Τρόπος Β:</strong> Αν ο κατάλογος είναι ταξινομημένος αλφαβητικά, ξεκινάμε από τη μέση και περιορίζουμε κάθε φορά την περιοχή αναζήτησης.
+</div>
+
+<p>Και οι δύο τρόποι μπορούν να βρουν το όνομα. Ο δεύτερος, όμως, μπορεί να χρειαστεί λιγότερους ελέγχους.</p>
+<p><strong>Δεν μας ενδιαφέρει μόνο αν ένας αλγόριθμος λύνει ένα πρόβλημα, αλλά και πόσο αποδοτικά το κάνει.</strong></p>
+</section>
+
+<section class="card">
+<h2>2. Ορθότητα αλγορίθμου</h2>
+<p>Ένας αλγόριθμος πρέπει να κάνει σωστά τη δουλειά για την οποία σχεδιάστηκε.</p>
+<div class="example">
+<strong>Παράδειγμα:</strong><br>
+Θέλουμε να προσθέσουμε τους αριθμούς 5 και 3.
+<ul>
+<li>Δεδομένα: 5 και 3.</li>
+<li>Ενέργεια: Πρόσθεση.</li>
+<li>Αποτέλεσμα: 8.</li>
+</ul>
+Αν εμφανιστεί το 8, το αποτέλεσμα είναι σωστό. Αν εμφανιστεί το 9, υπάρχει λάθος.
+</div>
+</section>
+
+<section class="card">
+<h2>3. Χρόνος εκτέλεσης</h2>
+<p>Ο χρόνος εκτέλεσης είναι ο χρόνος που χρειάζεται ένας αλγόριθμος για να ολοκληρώσει τις ενέργειές του.</p>
+<p>Όταν έχουμε πολλά ονόματα σε έναν κατάλογο, είναι χρήσιμο να βρίσκουμε έναν τρόπο αναζήτησης που χρειάζεται λιγότερα βήματα.</p>
+</section>
+
+<section class="card">
+<h2>4. Μνήμη</h2>
+<p>Ένας αλγόριθμος χρειάζεται χώρο στη μνήμη του υπολογιστή για να αποθηκεύει δεδομένα και ενδιάμεσα αποτελέσματα.</p>
+<div class="example">
+Για παράδειγμα, ένας αλγόριθμος που υπολογίζει τον μέσο όρο τριών βαθμών χρειάζεται να κρατήσει τους βαθμούς και να υπολογίσει το άθροισμά τους.
+</div>
+</section>
+
+<section class="card">
+<h2>5. Αποδοτικότητα</h2>
+<p>Η αποδοτικότητα ενός αλγορίθμου σχετίζεται με τους υπολογιστικούς πόρους που χρειάζεται.</p>
+<ul>
+<li><strong>Χρόνος:</strong> Πόσο γρήγορα ολοκληρώνεται;</li>
+<li><strong>Μνήμη:</strong> Πόσο χώρο χρειάζεται;</li>
+</ul>
+<p>Ένας καλός αλγόριθμος πρέπει να δίνει σωστό αποτέλεσμα και να χρησιμοποιεί όσο γίνεται καλύτερα τους διαθέσιμους πόρους.</p>
+</section>
+
+<section class="card">
+<h2>6. Θεωρία Υπολογισμού</h2>
+<p>Η Θεωρία Υπολογισμού μελετά αν μπορεί να λυθεί ένα πρόβλημα και πόσο αποδοτικά μπορεί να λυθεί.</p>
+
+<h3>Θεωρία Υπολογισιμότητας</h3>
+<p>Εξετάζει αν ένα πρόβλημα μπορεί να λυθεί υπολογιστικά.</p>
+
+<h3>Θεωρία Πολυπλοκότητας</h3>
+<p>Εξετάζει πόσους υπολογιστικούς πόρους, όπως χρόνο και μνήμη, χρειάζεται η επίλυση ενός προβλήματος.</p>
+</section>
+
+<section class="card remember">
+<h2>Θυμάμαι!</h2>
+<ul>
+<li><strong>Ορθότητα:</strong> Δίνει σωστό αποτέλεσμα;</li>
+<li><strong>Χρόνος εκτέλεσης:</strong> Πόσο χρόνο χρειάζεται;</li>
+<li><strong>Μνήμη:</strong> Πόσο χώρο χρειάζεται;</li>
+<li><strong>Αποδοτικότητα:</strong> Πόσο καλά χρησιμοποιεί τους πόρους;</li>
+<li><strong>Υπολογισιμότητα:</strong> Μπορεί να λυθεί το πρόβλημα;</li>
+<li><strong>Πολυπλοκότητα:</strong> Πόσους πόρους απαιτεί η λύση;</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Δραστηριότητα στην τάξη</h2>
+<p>Έχουμε έναν κατάλογο με 20 ονόματα και θέλουμε να βρούμε το όνομα <strong>Τάσος</strong>.</p>
+<p><strong>Τρόπος Α:</strong> Ελέγχουμε τα ονόματα ένα προς ένα.</p>
+<p><strong>Τρόπος Β:</strong> Ο κατάλογος είναι ταξινομημένος αλφαβητικά και ξεκινάμε από τη μέση.</p>
+<p>Συζητάμε:</p>
+<ol>
+<li>Ποιος τρόπος μπορεί να χρειαστεί λιγότερους ελέγχους;</li>
+<li>Ποιον τρόπο θα προτιμούσαμε αν είχαμε 1.000 ονόματα;</li>
+<li>Γιατί δεν αρκεί μόνο να βρίσκουμε το σωστό όνομα;</li>
+</ol>
+</section>
+
+<section class="card" id="quiz">
+<h2>Διαδραστική άσκηση – Ελέγχω τι έμαθα</h2>
+<p>Διάλεξε τη σωστή απάντηση σε κάθε ερώτηση και πάτησε «Έλεγχος απαντήσεων».</p>
+
+<div class="question">
+<strong>1. Τι εξετάζει η ορθότητα ενός αλγορίθμου;</strong>
+<label><input type="radio" name="q1" value="a"> Πόση μνήμη χρειάζεται.</label>
+<label><input type="radio" name="q1" value="b"> Αν δίνει σωστό αποτέλεσμα.</label>
+<label><input type="radio" name="q1" value="c"> Το χρώμα της οθόνης.</label>
+<p id="f1" class="feedback"></p>
+</div>
+
+<div class="question">
+<strong>2. Τι μας δείχνει ο χρόνος εκτέλεσης;</strong>
+<label><input type="radio" name="q2" value="a"> Πόσα αρχεία έχουμε.</label>
+<label><input type="radio" name="q2" value="b"> Πόσο κοστίζει ο υπολογιστής.</label>
+<label><input type="radio" name="q2" value="c"> Πόσο χρόνο χρειάζεται ο αλγόριθμος.</label>
+<p id="f2" class="feedback"></p>
+</div>
+
+<div class="question">
+<strong>3. Τι μελετά η Θεωρία Υπολογισιμότητας;</strong>
+<label><input type="radio" name="q3" value="a"> Την ταχύτητα του Internet.</label>
+<label><input type="radio" name="q3" value="b"> Αν μπορεί να λυθεί ένα πρόβλημα.</label>
+<label><input type="radio" name="q3" value="c"> Το μέγεθος της οθόνης.</label>
+<p id="f3" class="feedback"></p>
+</div>
+
+<button onclick="checkQuiz()">Έλεγχος απαντήσεων</button>
+<button onclick="resetQuiz()">Επανάληψη</button>
+<p id="score" class="feedback"></p>
+</section>
+
+<section class="card">
+<h2>Φύλλο εργασίας</h2>
+<p>Μπορείς να ανοίξεις το ξεχωριστό φύλλο εργασίας, να το συμπληρώσεις και να το εκτυπώσεις.</p>
+<a class="link-button" href="fyllo-ergasias.html" target="_blank">Άνοιγμα φύλλου εργασίας</a>
+</section>
+
+</main>
+
+<footer>
+Πληροφορική Β΄ Λυκείου – Εκπαιδευτικό υλικό
+</footer>
+
+<script>
+function checkQuiz() {
+  const answers = {q1:"b", q2:"c", q3:"b"};
+  const explanations = {
+    q1:"Η ορθότητα αφορά το αν ο αλγόριθμος δίνει σωστό αποτέλεσμα.",
+    q2:"Ο χρόνος εκτέλεσης δείχνει πόσο χρόνο χρειάζεται.",
+    q3:"Η υπολογισιμότητα εξετάζει αν μπορεί να λυθεί ένα πρόβλημα."
+  };
+  let score = 0;
+
+  Object.keys(answers).forEach((q, index) => {
+    const selected = document.querySelector('input[name="'+q+'"]:checked');
+    const feedback = document.getElementById("f"+(index+1));
+
+    if (selected && selected.value === answers[q]) {
+      score++;
+      feedback.textContent = "Σωστά! " + explanations[q];
+      feedback.className = "feedback correct";
+    } else {
+      feedback.textContent = "Όχι ακριβώς. " + explanations[q];
+      feedback.className = "feedback wrong";
+    }
+  });
+
+  document.getElementById("score").textContent =
+    "Σκορ: " + score + " / 3";
+}
+
+function resetQuiz() {
+  document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+  document.querySelectorAll(".feedback").forEach(el => el.textContent = "");
+  document.getElementById("score").textContent = "";
+}
+</script>
+
+</body>
+</html>
